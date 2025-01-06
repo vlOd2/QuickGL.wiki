@@ -67,3 +67,85 @@ Your project file should look like this in the end:
 
 </Project>
 ```
+
+## 5. Write your code
+Now with the setup out of the way, let's write some code!
+Open up `Program.cs` inside your favourite editor or IDE, and write the following:
+
+>[!IMPORTANT]
+>The following example uses OpenGL 1.1 (immediate mode)<br>
+>It is outdated and slow compared to OpenGL 3.0 and higher in core mode<br>
+>For a more advanced example using that, check out `ExampleGame` inside the repository
+
+```csharp
+namespace MyFirstGLGame;
+
+using QuickGLNS;
+using QuickGLNS.Bindings;
+using static QuickGLNS.Bindings.GLFW;
+using static QuickGLNS.Bindings.GL10;
+using static QuickGLNS.Bindings.GL11;
+
+public unsafe class Program
+{
+    public static void Main(string[] args)
+    {
+        int windowWidth = 640;
+        int windowHeight = 480;
+
+        // Load GLFW and initialize it
+        QuickGL.Init();
+        if (glfwInit() == GLFW_FALSE) throw new Exception("Failed to initialize GLFW");
+        
+        // Create a window and OpenGL context
+        glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
+        nint window = glfwCreateWindow(windowWidth, windowHeight, new QGLString("Game"), 0, 0);
+        if (window == nint.Zero) throw new Exception("Failed to create a window");
+        glfwMakeContextCurrent(window);
+        QuickGL.LoadGL();
+
+        // Create a input helper for the window
+        Input.Create(window);
+
+        // Setup OpenGL
+        glViewport(0, 0, windowWidth, windowHeight);
+        glClearColor(0.3F, 0.5F, 0.8F, 1.0F);
+
+        while (glfwWindowShouldClose(window) == GLFW_FALSE)
+        {
+            // Handle keyboard input
+            IKeyboard keyboard = Input.GetKeyboard(window);
+            while (keyboard.Next())
+            {
+                // Handle keys only when you press them
+                if (!keyboard.IsPressedEvent) continue;
+
+                // Exit when the you press escape
+                if (keyboard.EventKey == GLFW_KEY_ESCAPE)
+                    glfwSetWindowShouldClose(window, GL_TRUE);
+            }
+
+            // Clear the screen
+            glClear(GL_COLOR_BUFFER_BIT);
+
+            // Draw a white, centered triangle
+            glColor3f(1.0F, 1.0F, 1.0F);
+            glBegin(GL_TRIANGLES);
+            glVertex2f(-0.5F, -0.5F);
+            glVertex2f(0.5F, -0.5F);
+            glVertex2f(0.0F, 0.5F);
+            glEnd();
+
+            // End the current frame
+            glfwPollEvents();
+            glfwSwapBuffers(window);
+        }
+
+        // Clean-up
+        Input.Destroy(window);
+        glfwDestroyWindow(window);
+        glfwTerminate();
+        QuickGL.Destroy();
+    }
+}
+```

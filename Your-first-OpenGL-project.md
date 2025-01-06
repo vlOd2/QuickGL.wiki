@@ -175,3 +175,6 @@ Run your game with the following command:
 ```shell
 $ dotnet run
 ```
+
+You should see a white triangle on a blue background<br>
+You can close the game by pressing escape or closing the window

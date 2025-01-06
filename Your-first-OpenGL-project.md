@@ -175,4 +175,3 @@ Run your game with the following command:
 ```shell
 $ dotnet run
 ```
-

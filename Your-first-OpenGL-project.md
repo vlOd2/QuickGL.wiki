@@ -1,5 +1,5 @@
 # Create a new project
-All of these steps can will be done differently depending on your IDE, platform, etc<br>
+All of these steps will be done differently depending on your IDE, platform, etc<br>
 So to give you an idea, we will be doing all of them using the dotnet CLI<br>
 These steps will be done on Linux, but they are pretty similiar to Windows
 

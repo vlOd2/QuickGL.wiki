@@ -9,7 +9,7 @@ $ mkdir MyFirstGLGame
 $ cd MyFirstGLGame
 ```
 
-## 2. Initialize a Git repository and link QuickGL (recommended)
+## 2. Initialize a Git repository and link QuickGL
 
 The recommended way to use QuickGL is to add it as a [Git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules)<br>
 ```shell

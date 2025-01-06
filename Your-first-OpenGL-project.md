@@ -69,7 +69,7 @@ Your project file should look like this in the end:
 ```
 
 ## 5. Write your code
-Now with the setup out of the way, let's write some code!
+Now with the setup out of the way, let's write some code!<br>
 Open up `Program.cs` inside your favourite editor or IDE, and write the following:
 
 >[!IMPORTANT]
@@ -149,3 +149,30 @@ public unsafe class Program
     }
 }
 ```
+
+## 6. Finishing up
+You're almost there!<br>
+
+Commit your changes to the git repository:
+```shell
+$ git commit -m "Initial Commit"
+```
+
+Build the project:
+```shell
+$ cd MyFirstGLGame
+$ dotnet build
+```
+
+>[!IMPORTANT]
+>Make sure to copy the built GLFW native to the output folder<br>
+>This usually is `bin/Debug/<framework>` (inside your project)<br>
+>In this case, it would be `bin/Debug/net8.0`
+
+## 7. Done
+You're done!
+Run your game with the following command:
+```shell
+$ dotnet run
+```
+

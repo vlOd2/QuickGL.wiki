@@ -9,7 +9,7 @@ However, it does provide some utilities to help you out with repetitive tasks:
 - `Input`, a wrapper around GLFW for keyboard and mouse input
 
 >[!NOTE]
->All of these are optional and you can just use QuickGL for the bindings without any help
+>All of these are optional and you can just use QuickGL for the bindings just fine without them
 
 # Prerequisites
 - Git

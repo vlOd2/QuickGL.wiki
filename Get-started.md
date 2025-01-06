@@ -23,3 +23,6 @@ You can obtain them from [GLFW's website](https://www.glfw.org/) or get the sour
 >[!IMPORTANT]
 >GLFW's default CMake configuration builds a static library (`.lib`, `.a`, etc)<br>
 >QuickGL **needs a dynamic library** in order to be able to load GLFW (`.dll`, `.so`, etc)
+
+# Let's start
+After getting the necessary prerequisites, you can hop to the next step

@@ -12,8 +12,8 @@ However, it does provide some utilities to help you out with repetitive tasks:
 >All of these are optional and you can just use QuickGL for the bindings just fine without them
 
 # Prerequisites
-- Git
-- .NET 8.0+ SDK (your IDE should manage this for you)
+- [Git](https://git-scm.com/)
+- [.NET 8.0+ SDK](https://dotnet.microsoft.com/en-us/download) (your IDE should manage this for you)
 - GLFW natives
 
 # Getting GLFW natives

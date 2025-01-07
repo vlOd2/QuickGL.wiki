@@ -3,14 +3,6 @@ QuickGL is not a framework because everything is still done with GLFW/GL API cal
 It does all the heavy lifting of loading GLFW and OpenGL for you, but after that,
 you are on your own
 
-However, it does provide some utilities to help you out with repetitive tasks:
-- `QGLString`, to ease the interop between native strings (`byte*`) and managed strings
-- `QuickGL::ToPtr`, to help you use the fast stack memory (`stackalloc`) with GLFW/GL functions
-- `Input`, a wrapper around GLFW for keyboard and mouse input
-
->[!NOTE]
->All of these are optional and you can just use QuickGL for the bindings just fine without them
-
 # Prerequisites
 - [Git](https://git-scm.com/)
 - [.NET 8.0+ SDK](https://dotnet.microsoft.com/en-us/download) (your IDE should manage this for you)

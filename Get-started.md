@@ -1,6 +1,6 @@
 # Read this before doing anything
 QuickGL is not a framework because everything is still done with GLFW/GL API calls<br>
-It does all the heavy lifting of loading GLFW and OpenGL for you, but after that,
+It does all the heavy lifting of loading GLFW, OpenGL and OpenAL for you, but after that,
 you are on your own
 
 # Prerequisites
@@ -9,7 +9,7 @@ you are on your own
 - GLFW natives
 
 # Getting GLFW natives
-Since QuickGL only provides bindings for GLFW and not any actual code, you still need the native library to be able to use them<br>
+Since QuickGL only provides bindings for GLFW, you still need the native libraries to be able to use it<br>
 You can obtain them from [GLFW's website](https://www.glfw.org/) or get the source code and build them yourself also from their website
 
 >[!IMPORTANT]

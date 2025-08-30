@@ -10,7 +10,7 @@ you are on your own
 - OpenAL (not required, but recommended)
 
 # Natives
-QuickGL comes bundled with GLFW and OpenAL natives for **Windows x64**<br>
+QuickGL comes bundled with the necessary natives for **Windows x64**<br>
 If you want to bring your own or aren't on **Windows x64**, then read [[here|Natives]]
 
 # Let's start

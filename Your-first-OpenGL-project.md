@@ -37,12 +37,18 @@ Open up `MyFirstGLGame.csproj` inside the `MyFirstGLGame` folder with your favou
 Add the following to the end of the only `PropertyGroup` block:
 ```xml
 <ItemGroup>
-  <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj" />
+  <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
+    <Properties>QuickGLBundleLibs=true</Properties>
+  </ProjectReference>
 </ItemGroup>
 ```
 
 >[!TIP]
 >Make sure to keep the spacing consistent
+
+>[!CAUTION]
+>If you want to use your own copies of the natives, you must change `QuickGLBundleLibs=true` to `QuickGLBundleLibs=false`<br>
+>You will also need to manually **copy them** to the output folder
 
 Then, right before the end of the previously mentioned `PropertyGroup` block, add the following:
 ```xml
@@ -62,7 +68,9 @@ Your project file should look like this in the end:
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj" />
+    <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
+      <Properties>QuickGLBundleLibs=true</Properties>
+    </ProjectReference>
   </ItemGroup>
 
 </Project>

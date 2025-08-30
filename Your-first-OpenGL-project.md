@@ -47,8 +47,7 @@ Add the following to the end of the only `PropertyGroup` block:
 >Make sure to keep the spacing consistent
 
 >[!CAUTION]
->If you want to use your own copies of the natives, you must change `QuickGLBundleLibs=true` to `QuickGLBundleLibs=false`<br>
->You will also need to manually **copy them** to the output folder
+>If you want to use your own copies of the natives, you must change `QuickGLBundleLibs=true` to `QuickGLBundleLibs=false`
 
 Then, right before the end of the previously mentioned `PropertyGroup` block, add the following:
 ```xml
@@ -173,8 +172,8 @@ $ dotnet build
 ```
 
 >[!IMPORTANT]
->Make sure to copy the built GLFW native to the output folder<br>
->This usually is `bin/Debug/<framework>` (inside your project)<br>
+>If you are using your own copies of the natives, make sure to copy them to the output folder<br>
+>This is usually `bin/<configuration>/<framework>` (inside your project)<br>
 >In this case, it would be `bin/Debug/net8.0`
 
 ## 7. Done

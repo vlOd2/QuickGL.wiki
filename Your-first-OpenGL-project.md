@@ -38,7 +38,7 @@ Add the following to the end of the only `PropertyGroup` block:
 ```xml
 <ItemGroup>
   <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
-    <Properties>QuickGLBundleLibs=true</Properties>
+    <Properties>QuickGLBundleGLLib=true;QuickGLBundleLUILib=false</Properties>
   </ProjectReference>
 </ItemGroup>
 ```
@@ -47,7 +47,8 @@ Add the following to the end of the only `PropertyGroup` block:
 >Make sure to keep the spacing consistent
 
 >[!CAUTION]
->If you want to use your own copies of the natives, you must change `QuickGLBundleLibs=true` to `QuickGLBundleLibs=false`
+>If you want to use your own copies of the natives, you must change `QuickGLBundleGLLib=true;QuickGLBundleLUILib=false` to `QuickGLBundleGLLib=false;QuickGLBundleLUILib=false`<br>
+>You may also change either to true and false to keep what you want to use from QuickGL
 
 Then, right before the end of the previously mentioned `PropertyGroup` block, add the following:
 ```xml
@@ -68,7 +69,7 @@ Your project file should look like this in the end:
 
   <ItemGroup>
     <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
-      <Properties>QuickGLBundleLibs=true</Properties>
+      <Properties>QuickGLBundleGLLib=true;QuickGLBundleLUILib=false</Properties>
     </ProjectReference>
   </ItemGroup>
 

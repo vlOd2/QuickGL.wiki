@@ -38,7 +38,7 @@ Add the following to the end of the only `PropertyGroup` block:
 ```xml
 <ItemGroup>
   <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
-    <Properties>QuickGLBundleGLLib=true;QuickGLBundleLUILib=false</Properties>
+    <Properties>QuickGLBundleLib=true</Properties>
   </ProjectReference>
 </ItemGroup>
 ```
@@ -47,8 +47,7 @@ Add the following to the end of the only `PropertyGroup` block:
 >Make sure to keep the spacing consistent
 
 >[!CAUTION]
->If you want to use your own copies of the natives, you must change `QuickGLBundleGLLib=true;QuickGLBundleLUILib=false` to `QuickGLBundleGLLib=false;QuickGLBundleLUILib=false`<br>
->You may also change either to true and false to keep what you want to use from QuickGL
+>If you want to use your own copies of the natives, you must change `QuickGLBundleLib=true` to `QuickGLBundleLib=false`
 
 Then, right before the end of the previously mentioned `PropertyGroup` block, add the following:
 ```xml
@@ -69,7 +68,7 @@ Your project file should look like this in the end:
 
   <ItemGroup>
     <ProjectReference Include="..\QuickGL\QuickGL\QuickGL.csproj">
-      <Properties>QuickGLBundleGLLib=true;QuickGLBundleLUILib=false</Properties>
+      <Properties>QuickGLBundleLib=true</Properties>
     </ProjectReference>
   </ItemGroup>
 
@@ -88,11 +87,11 @@ Open up `Program.cs` inside your favourite editor or IDE, and write the followin
 ```csharp
 namespace MyFirstGLGame;
 
-using QuickGLNS;
-using QuickGLNS.Bindings;
-using static QuickGLNS.Bindings.GLFW;
-using static QuickGLNS.Bindings.GL10;
-using static QuickGLNS.Bindings.GL11;
+using QuickGL;
+using QuickGL.Bindings;
+using static QuickGL.Bindings.GLFW;
+using static QuickGL.Bindings.GL10;
+using static QuickGL.Bindings.GL11;
 
 public unsafe class Program
 {
@@ -102,15 +101,15 @@ public unsafe class Program
         int windowHeight = 480;
 
         // Load GLFW and initialize it
-        QuickGL.Init();
+        QGL.Init();
         if (glfwInit() == GLFW_FALSE) throw new Exception("Failed to initialize GLFW");
-        
+
         // Create a window and OpenGL context
         glfwWindowHint(GLFW_RESIZABLE, GLFW_FALSE);
-        nint window = glfwCreateWindow(windowWidth, windowHeight, new QGLString("Game"), 0, 0);
-        if (window == nint.Zero) throw new Exception("Failed to create a window");
+        GLFWwindow* window = glfwCreateWindow(windowWidth, windowHeight, new QGLString("Game"), null, null);
+        if (window == null) throw new Exception("Failed to create a window");
         glfwMakeContextCurrent(window);
-        QuickGL.LoadGL();
+        QGL.LoadGL();
 
         // Create a input helper for the window
         Input.Create(window);
@@ -153,7 +152,7 @@ public unsafe class Program
         Input.Destroy(window);
         glfwDestroyWindow(window);
         glfwTerminate();
-        QuickGL.Destroy();
+        QGL.Destroy();
     }
 }
 ```
